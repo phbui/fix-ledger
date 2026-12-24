@@ -12,6 +12,7 @@ FIX db-conns HOLDS
 $ echo "max_connections = 100" > db.conf   # someone puts the old value back
 $ fix-ledger check
 FIX db-conns REOPENED
+FIX PUSH-SKIPPED no notify command set (--notify or FIX_LEDGER_NOTIFY)
 ```
 
 ## Install
@@ -42,7 +43,7 @@ It notifies when a row changes to `reopened` or `blind`, and when a reopened row
 
 - It has no scheduler. Use cron or a systemd timer.
 - It does not check that a guard would have caught the bug. `true` is accepted. Run your guard on the broken state first.
-- It does not sandbox guards. They run in your shell with your permissions, so keep the ledger writable by you alone.
+- It does not sandbox guards. They run in `/bin/sh` with your permissions, so bash-only syntax such as `[[ ]]` can fail, so keep the ledger writable by you alone.
 - It does not kill the child processes of a guard that times out, only the shell that started them.
 - It does not retry a notification that failed. It prints `PUSH-FAILED`.
 - It refuses guards that name `systemctl`, `powershell`, `schtasks`, `wsl.exe` or tmux key sending, because a daily check should not change a machine. The match is on the text alone, so a harmless `systemctl is-active` needs `--live-ok`.
