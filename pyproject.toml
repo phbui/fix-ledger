@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fix-ledger"
+version = "0.1.0"
+description = "Record a guard command for each fix, and rerun them all later"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Philip Bui" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+fix-ledger = "fix_ledger:main"
+
+[tool.setuptools]
+py-modules = ["fix_ledger"]
