@@ -18,7 +18,7 @@ FIX PUSH-SKIPPED no notify command set (--notify or FIX_LEDGER_NOTIFY)
 ## Install
 
 ```sh
-uv tool install git+https://github.com/phbui/fix-ledger
+uv tool install fix-ledger
 ```
 
 It is one Python file with no dependencies. It needs Python 3.10 or later and has been tested on Linux only. It does not run on Windows, because it uses `fcntl`.
