@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "fix-ledger"
+abstract: "A command that records a shell command with each bug fix and reruns those commands later. It reports each fix as holding, reopened or blind."
+authors:
+  - family-names: Bui
+    given-names: Philip
+    affiliation: "New York University"
+repository-code: "https://github.com/phbui/fix-ledger"
+url: "https://pypi.org/project/fix-ledger/"
+license: Apache-2.0
+version: 0.1.1
+date-released: "2026-12-26"
+keywords:
+  - regression
+  - monitoring
+  - operations
+  - self-hosting
+  - cron

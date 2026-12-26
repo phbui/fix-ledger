@@ -1,6 +1,35 @@
 # fix-ledger
 
-fix-ledger records a shell command with each bug you fix, and reruns those commands later to tell you when a bug has come back.
+[![PyPI](https://img.shields.io/pypi/v/fix-ledger.svg)](https://pypi.org/project/fix-ledger/)
+[![CI](https://github.com/phbui/fix-ledger/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/phbui/fix-ledger/actions/workflows/test.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/phbui/fix-ledger/blob/main/LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#install)
+[![Platform: Linux](https://img.shields.io/badge/platform-linux-blue.svg)](#install)
+
+**Record a shell command with each bug you fix, and rerun them all later.** `fix-ledger` tells you when a bug has come back.
+
+## Why
+
+A fix on a machine, a service or a configuration file has no test suite around it. An upgrade or a restored backup can put the old value back, and nobody notices until the same thing breaks again. `fix-ledger` keeps the command that proves each fix, so a daily run can check them all.
+
+## Features
+
+- **A guard for each fix.** `add` runs the guard first and refuses it if it fails.
+- **Three answers.** A fix holds, has reopened, or cannot be checked. A guard that could not look turns the row `blind`, so a missing file does not count as a returned bug.
+- **Notifications of your choice.** `--notify` runs your command when a row changes to `reopened` or `blind`. See [Run it every day](#run-it-every-day).
+- **Guards that would change a machine are refused.** `lint` lists the ones you allowed. See [What it does not do](#what-it-does-not-do) for the limits of that check.
+- **A plain ledger.** It is one JSON Lines file, written under a lock and replaced atomically.
+- **One Python file with no dependencies.**
+
+## Install
+
+```sh
+uv tool install fix-ledger
+```
+
+It is one Python file with no dependencies. It needs Python 3.10 or later and has been tested on Linux only. It does not run on Windows, because it uses `fcntl`.
+
+## Quick start
 
 ```console
 $ echo "max_connections = 200" > db.conf
@@ -14,14 +43,6 @@ $ fix-ledger check
 FIX db-conns REOPENED
 FIX PUSH-SKIPPED no notify command set (--notify or FIX_LEDGER_NOTIFY)
 ```
-
-## Install
-
-```sh
-uv tool install fix-ledger
-```
-
-It is one Python file with no dependencies. It needs Python 3.10 or later and has been tested on Linux only. It does not run on Windows, because it uses `fcntl`.
 
 ## How it works
 
@@ -56,12 +77,20 @@ If the bug is in a code repository, a regression test in CI is the better tool. 
 - [Sentry](https://docs.sentry.io/product/issues/states-triage/) marks a resolved issue as regressed when the error happens again.
 - [ClusterFuzz](https://google.github.io/clusterfuzz/using-clusterfuzz/workflows/fixing-a-bug/) keeps a test case for each fuzzing bug and reruns it until the bug is fixed.
 
-## Tests
+## Security
+
+Guards run in a shell with your permissions, so keep the ledger writable by you alone. [SECURITY.md](https://github.com/phbui/fix-ledger/blob/main/SECURITY.md) lists what the tool runs and stores on your machine, and how to report a vulnerability privately.
+
+## Contributing
+
+Issues and pull requests are welcome. [CONTRIBUTING.md](https://github.com/phbui/fix-ledger/blob/main/CONTRIBUTING.md) says how to run the tests and what a good change looks like.
 
 ```sh
 uvx pytest
 ```
 
-Written with Claude Code under my direction.
+## Licence and citation
 
-Licence: Apache-2.0.
+Apache-2.0, in [LICENSE](https://github.com/phbui/fix-ledger/blob/main/LICENSE). [CITATION.cff](https://github.com/phbui/fix-ledger/blob/main/CITATION.cff) gives the citation for this software, and [CHANGELOG.md](https://github.com/phbui/fix-ledger/blob/main/CHANGELOG.md) tracks releases.
+
+**AI assistance.** Written with Claude Code under my direction.

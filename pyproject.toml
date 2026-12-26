@@ -4,17 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fix-ledger"
-version = "0.1.0"
+version = "0.1.1"
 description = "Record a guard command for each fix, and rerun them all later"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Philip Bui", email = "phi.bui@nyu.edu" }]
+keywords = ["regression", "monitoring", "operations", "self-hosting", "cron"]
 requires-python = ">=3.10"
 classifiers = ["Operating System :: POSIX :: Linux"]
 
 [project.urls]
 Repository = "https://github.com/phbui/fix-ledger"
+Changelog = "https://github.com/phbui/fix-ledger/blob/main/CHANGELOG.md"
+Issues = "https://github.com/phbui/fix-ledger/issues"
 
 [project.scripts]
 fix-ledger = "fix_ledger:main"
