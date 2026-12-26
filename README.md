@@ -62,6 +62,6 @@ If the bug is in a code repository, a regression test in CI is the better tool. 
 uvx pytest
 ```
 
-Written with Claude Code under my direction; I read and tested it.
+Written with Claude Code under my direction.
 
 Licence: Apache-2.0.
