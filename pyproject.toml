@@ -9,8 +9,12 @@ description = "Record a guard command for each fix, and rerun them all later"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "Philip Bui" }]
+authors = [{ name = "Philip Bui", email = "phi.bui@nyu.edu" }]
 requires-python = ">=3.10"
+classifiers = ["Operating System :: POSIX :: Linux"]
+
+[project.urls]
+Repository = "https://github.com/phbui/fix-ledger"
 
 [project.scripts]
 fix-ledger = "fix_ledger:main"
